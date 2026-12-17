@@ -1,4 +1,3 @@
-import React from "react";
 import { useDispatch } from "react-redux";
 import { addCollection, addedToast } from "../redux/features/collectionSlice";
 
@@ -12,34 +11,31 @@ const ResultCard = ({ item }) => {
   }
 
   return (
-    <div className="sm:w-64 md:w-[16vw] h-80 relative rounded-xl overflow-hidden bg-white ml-3">
-      <a target="_blank" className="h-full" href={item.url}>
-        {item.type == "photo" ? (
+    <div className="relative h-80 w-full overflow-hidden rounded-xl bg-slate-800">
+      <a target="_blank" rel="noreferrer" className="block h-full" href={item.url}>
+        {item.type === "photo" || item.type === "gif" ? (
           <img
             className="h-full w-full object-cover object-center"
             src={item.src}
-            alt=""
+            alt={item.title || "Media search result"}
+            loading="lazy"
+            decoding="async"
           />
         ) : (
           ""
         )}
-        {item.type == "video" ? (
+        {item.type === "video" ? (
           <video
             className="h-full w-full object-cover object-center"
             autoPlay
             loop
             muted
+            controls
+            playsInline
+            preload="none"
+            poster={item.thumbnail}
             src={item.src}
           ></video>
-        ) : (
-          ""
-        )}
-        {item.type == "gif" ? (
-          <iframe
-            className="h-full w-full object-cover object-center"
-            src={item.src}
-            alt=""
-          />
         ) : (
           ""
         )}
